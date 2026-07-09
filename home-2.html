@@ -484,6 +484,65 @@
         @media (max-width: 900px) {
             .nexus-stats-container { grid-template-columns: 1fr; }
         }
+        
+        @media (max-width: 1024px) {
+            .testimonial-card { text-align: center !important; }
+            .testimonial-stars { text-align: center !important; display: block !important; width: 100% !important; }
+            .testimonial-author { justify-content: center !important; }
+            .testimonial-author-text { text-align: left !important; }
+            .testimonial-grid-wrapper { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; }
+            .testimonial-grid-wrapper > .testimonial-card { width: calc(50% - 1rem) !important; }
+        }
+        @media (max-width: 767px) {
+            .testimonial-grid-wrapper > .testimonial-card { width: 100% !important; }
+        }
+
+        /* FAQ Accordion */
+        .faq-section {
+            padding: 5rem 0;
+            background: var(--bg-primary);
+        }
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1.5rem 0;
+        }
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+        }
+        .faq-question:hover {
+            color: var(--global-gold);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, margin-top 0.4s ease;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            margin-top: 1rem;
+        }
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            color: var(--global-gold);
+            font-weight: 300;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
     </style>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 </head>
@@ -738,6 +797,99 @@
                     </div>
                     <h4 style="margin-bottom: 1rem; font-size: 1.2rem;">Final Certification</h4>
                     <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">Documents are signed, stamped, and notarized for official use by global government bodies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Client Testimonials -->
+    <section class="section" style="background: var(--primary-bg);">
+        <div class="container">
+            <div class="section-header text-center animate-on-scroll">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Trusted by Global Leaders</h2>
+                <p style="max-width: 600px; margin: 0 auto; color: var(--text-secondary);">We handle sensitive documentation for Top 100 law firms, multinational corporations, and international students.</p>
+            </div>
+            <div class="testimonial-grid-wrapper animate-on-scroll" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem;">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card" style="background: var(--bg-primary); padding: 2.5rem; border-radius: var(--radius-lg); border: 1px solid var(--glass-border); position: relative;">
+                    <div class="testimonial-stars" style="color: var(--global-gold); font-size: 1.5rem; margin-bottom: 1rem; text-align: left;">★★★★★</div>
+                    <p style="font-style: italic; color: var(--text-primary); margin-bottom: 2rem; line-height: 1.6;">"Their turnaround time is unmatched. We needed a 400-page corporate litigation document translated overnight for a federal hearing. Flawless execution."</p>
+                    <div class="testimonial-author" style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                        <div style="width: 50px; height: 50px; min-width: 50px; flex-shrink: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; background: #C79A3B;">
+                            <img src="https://ui-avatars.com/api/?name=Jonathan+R&background=C79A3B&color=fff&size=100&bold=true" alt="Jonathan R." style="position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; max-width: none !important; border-radius: 0 !important; margin: 0 !important; padding: 0 !important;">
+                        </div>
+                        <div class="testimonial-author-text" style="text-align: left;">
+                            <strong style="display: block; color: var(--text-primary);">Jonathan R.</strong>
+                            <span style="font-size: 0.9rem; color: var(--text-secondary);">Managing Partner, Corporate Law</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card" style="background: var(--bg-primary); padding: 2.5rem; border-radius: var(--radius-lg); border: 1px solid var(--glass-border); position: relative;">
+                    <div class="testimonial-stars" style="color: var(--global-gold); font-size: 1.5rem; margin-bottom: 1rem; text-align: left;">★★★★★</div>
+                    <p style="font-style: italic; color: var(--text-primary); margin-bottom: 2rem; line-height: 1.6;">"USCIS approved my visa application immediately. The translation was perfectly formatted to match my original birth certificate and police records."</p>
+                    <div class="testimonial-author" style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                        <div style="width: 50px; height: 50px; min-width: 50px; flex-shrink: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; background: #C79A3B;">
+                            <img src="https://ui-avatars.com/api/?name=Elena+M&background=C79A3B&color=fff&size=100&bold=true" alt="Elena M." style="position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; max-width: none !important; border-radius: 0 !important; margin: 0 !important; padding: 0 !important;">
+                        </div>
+                        <div class="testimonial-author-text" style="text-align: left;">
+                            <strong style="display: block; color: var(--text-primary);">Elena M.</strong>
+                            <span style="font-size: 0.9rem; color: var(--text-secondary);">Immigration Client</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card" style="background: var(--bg-primary); padding: 2.5rem; border-radius: var(--radius-lg); border: 1px solid var(--glass-border); position: relative;">
+                    <div class="testimonial-stars" style="color: var(--global-gold); font-size: 1.5rem; margin-bottom: 1rem; text-align: left;">★★★★★</div>
+                    <p style="font-style: italic; color: var(--text-primary); margin-bottom: 2rem; line-height: 1.6;">"Global Lingua successfully translated and evaluated my foreign medical degree. It was accepted without a single question by the state medical board."</p>
+                    <div class="testimonial-author" style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                        <div style="width: 50px; height: 50px; min-width: 50px; flex-shrink: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; background: #C79A3B;">
+                            <img src="https://ui-avatars.com/api/?name=Dr+Ahmed+K&background=C79A3B&color=fff&size=100&bold=true" alt="Dr. Ahmed K." style="position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; max-width: none !important; border-radius: 0 !important; margin: 0 !important; padding: 0 !important;">
+                        </div>
+                        <div class="testimonial-author-text" style="text-align: left;">
+                            <strong style="display: block; color: var(--text-primary);">Dr. Ahmed K.</strong>
+                            <span style="font-size: 0.9rem; color: var(--text-secondary);">Medical Professional</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FAQ Section -->
+    <section class="faq-section">
+        <div class="container faq-container animate-on-scroll">
+            <div class="section-header text-center" style="margin-bottom: 3rem;">
+                <h2>Frequently Asked Questions</h2>
+                <p style="color: var(--text-secondary);">Everything you need to know about our certified translation process.</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        Are your translations accepted by USCIS?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, absolutely. All of our certified translations are fully compliant with USCIS regulations. We provide a signed and stamped Certificate of Translation Accuracy with every official document, guaranteeing acceptance.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        What is your standard turnaround time?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Our standard turnaround time is 24-48 hours for documents up to 5 pages (1,200 words). We also offer expedited 12-hour delivery for urgent, time-sensitive requests.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        Is my sensitive data kept confidential?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        We maintain absolute strict confidentiality protocols. All document transfers use 256-bit SSL encryption, and all of our linguists operate under rigorous Non-Disclosure Agreements (NDAs).
+                    </div>
                 </div>
             </div>
         </div>
