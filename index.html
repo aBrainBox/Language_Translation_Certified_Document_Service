@@ -127,7 +127,124 @@
             backdrop-filter: blur(5px);
         }
         
-        /* Premium Image Cards */
+        /* New Hero Animations */
+        .stagger-1 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards; opacity: 0; transform: translateY(30px); }
+        .stagger-2 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; opacity: 0; transform: translateY(30px); }
+        .stagger-3 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards; opacity: 0; transform: translateY(30px); }
+        .stagger-4 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards; opacity: 0; transform: translateY(30px); }
+        .stagger-5 { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards; opacity: 0; transform: translateY(30px); }
+
+        @keyframes slideUpFade {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typing Effect Cursor */
+        .typing-text {
+            color: var(--global-gold);
+            border-right: 2px solid var(--global-gold);
+            padding-right: 4px;
+            animation: blinkCursor 0.7s infinite;
+        }
+        @keyframes blinkCursor {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: var(--global-gold); }
+        }
+
+        /* Floating UI elements removed for cleaner minimalist aesthetic */
+        
+        /* Interactive Split-Screen Document Slider */
+        .doc-slider-section {
+            padding: 6rem 0;
+            background-color: var(--secondary-bg);
+            border-top: 1px solid var(--glass-border);
+        }
+        .doc-slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            border: 1px solid var(--glass-border);
+            aspect-ratio: 16/10;
+        }
+        .doc-slider-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            user-select: none;
+        }
+        /* Right Image (Translated) */
+        .doc-slider-after {
+            z-index: 1;
+        }
+        /* Left Image (Original) */
+        .doc-slider-before {
+            z-index: 2;
+            clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+        }
+        .doc-slider-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: ew-resize;
+            z-index: 4;
+        }
+        .doc-slider-line {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: var(--global-gold);
+            z-index: 3;
+            transform: translateX(-50%);
+            pointer-events: none;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        .doc-slider-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 46px;
+            height: 46px;
+            background: var(--global-gold);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+        .doc-slider-label {
+            position: absolute;
+            bottom: 24px;
+            padding: 8px 20px;
+            background: rgba(11, 14, 20, 0.85);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            pointer-events: none;
+            z-index: 3;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .label-before { left: 24px; }
+        .label-after { right: 24px; }
+
         .premium-img-card {
             position: relative;
             border-radius: var(--radius-lg);
@@ -186,8 +303,9 @@
         .premium-img-content h4 {
             color: #fff;
             margin-bottom: 0.75rem;
-            font-size: 1.6rem;
+            font-size: clamp(1.2rem, 1.5vw, 1.4rem);
             font-weight: 540;
+            white-space: nowrap;
         }
 
         .premium-img-content p {
@@ -904,25 +1022,25 @@
         <div class="hero-bg"></div>
         <div class="ambient-blob blob-1"></div>
         
-        <div class="hero-animation-overlay">
-            <div class="flow-line"></div>
-            <div class="flow-line"></div>
-            <div class="flow-line"></div>
-            <div class="floating-word w1">Traducción</div>
-            <div class="floating-word w2">Übersetzung</div>
-            <div class="floating-word w3">翻訳</div>
-        </div>
-
-        <div class="container hero-content animate-on-scroll text-center" style="margin: 0 auto; display: flex; flex-direction: column; align-items: center;">
-            <div style="display: inline-block; padding: 6px 16px; border: 1px solid var(--glass-border); border-radius: 30px; background: var(--card-bg); backdrop-filter: blur(10px); margin-bottom: 2rem; font-size: 0.9rem; font-weight: 520; color: var(--global-gold); box-shadow: var(--shadow-sm);">
-                🌐 Premium Language Consultancy
+        <div class="container hero-content text-center" style="margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 70vh; padding-top: 4rem;">
+            
+            <div class="stagger-1" style="display: inline-block; padding: 8px 20px; border: 1px solid rgba(255,255,255,0.15); border-radius: 40px; background: rgba(0,0,0,0.3); backdrop-filter: blur(12px); margin-bottom: 2.5rem; font-size: 0.95rem; font-weight: 500; color: var(--global-gold); letter-spacing: 0.05em;">
+                Premium Language Consultancy
             </div>
-            <h1>Certified Translations Trusted Worldwide</h1>
-            <p class="subheading" style="max-width: 700px;">Accurate, certified, and legally accepted translations for immigration, legal, academic, medical, and business purposes.</p>
-            <div class="hero-actions">
-                <a href="instant-quote.html" class="btn btn-primary">Get Certified Translation</a>
-                <a href="services.html" class="btn btn-secondary">Explore Services</a>
+            
+            <h1 class="stagger-2" style="font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.1; margin-bottom: 1.5rem; text-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                Certified Translations<br>Trusted in <span class="typing-text"></span>
+            </h1>
+            
+            <p class="subheading stagger-3" style="max-width: 650px; font-size: clamp(1.1rem, 1.5vw, 1.3rem); color: rgba(255,255,255,0.85); margin-bottom: 3rem; text-shadow: 0 2px 10px rgba(0,0,0,0.4);">
+                Accurate, certified, and legally accepted translations for immigration, legal, academic, medical, and business purposes.
+            </p>
+            
+            <div class="hero-actions stagger-4" style="justify-content: center; gap: 1.5rem;">
+                <a href="instant-quote.html" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Get Certified Translation</a>
+                <a href="services.html" class="btn btn-secondary" style="padding: 1rem 2.5rem; font-size: 1.1rem; background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2);">Explore Services</a>
             </div>
+            
         </div>
     </header>
 
@@ -994,7 +1112,7 @@
                 <div class="premium-img-card animate-on-scroll">
                     <img src="images/immigration.png" alt="Immigration Services" class="bg-img">
                     <div class="premium-img-content">
-                        <h4>Immigration Services</h4>
+                        <h4><span style="font-size: 1.2em; vertical-align: middle; margin-right: 8px;">🛂</span> Immigration Services</h4>
                         <p>USCIS accepted translations for birth certificates, marriage licenses, and visas. We ensure your application avoids RFE delays.</p>
                         <a href="service-details.html">Learn More</a>
                     </div>
@@ -1002,7 +1120,7 @@
                 <div class="premium-img-card animate-on-scroll">
                     <img src="images/legal.png" alt="Legal Documents" class="bg-img">
                     <div class="premium-img-content">
-                        <h4>Legal Documents</h4>
+                        <h4><span style="font-size: 1.2em; vertical-align: middle; margin-right: 8px;">⚖️</span> Legal Documents</h4>
                         <p>Contracts, court transcripts, and sworn declarations translated with absolute legal precision and strict confidentiality.</p>
                         <a href="service-details.html">Learn More</a>
                     </div>
@@ -1010,7 +1128,7 @@
                 <div class="premium-img-card animate-on-scroll">
                     <img src="images/academic.png" alt="Academic Records" class="bg-img">
                     <div class="premium-img-content">
-                        <h4>Academic Records</h4>
+                        <h4><span style="font-size: 1.2em; vertical-align: middle; margin-right: 8px;">🎓</span> Academic Records</h4>
                         <p>Diplomas, transcripts, and syllabus translations properly formatted for international university admissions.</p>
                         <a href="service-details.html">Learn More</a>
                     </div>
@@ -1031,37 +1149,84 @@
                 <div class="workflow-step animate-on-scroll">
                     <div class="workflow-number">1</div>
                     <div class="workflow-content">
-                        <h4>Secure Upload & Consultation</h4>
-                        <p>Begin by submitting your files through our encrypted, compliance-ready portal. Within 30 minutes, a dedicated language consultant will provide a transparent project timeline, a precise quote, and identify any critical legal or academic formatting requirements necessary for your target destination.</p>
+                        <h4><span style="color: var(--global-gold); margin-right: 8px;">1.</span> Secure Upload & Consultation</h4>
+                        <p>Begin by submitting your files through our encrypted portal. Within <strong>30 minutes</strong>, receive a transparent project timeline, precise quote, and compliance check.</p>
                     </div>
                 </div>
                 
                 <div class="workflow-step animate-on-scroll">
                     <div class="workflow-number">2</div>
                     <div class="workflow-content">
-                        <h4>Native-Speaker Translation</h4>
-                        <p>Your documents are assigned exclusively to a certified linguist with verified subject-matter expertise. Our professionals ensure flawless cultural localization and precise terminology preservation, whether parsing a complex international merger agreement or translating a nuanced medical history.</p>
+                        <h4><span style="color: var(--global-gold); margin-right: 8px;">2.</span> Native-Speaker Translation</h4>
+                        <p>Your documents are assigned exclusively to a <strong>certified linguist</strong> with verified subject-matter expertise for flawless cultural localization and precise terminology preservation.</p>
                     </div>
                 </div>
                 
                 <div class="workflow-step animate-on-scroll">
                     <div class="workflow-number">3</div>
                     <div class="workflow-content">
-                        <h4>Rigorous QA & Secondary Review</h4>
-                        <p>Before finalization, an independent senior reviewer conducts a rigorous line-by-line cross-reference against the original source document. We guarantee zero omissions, absolute contextual accuracy, and strict adherence to the exact visual formatting demanded by global institutions.</p>
+                        <h4><span style="color: var(--global-gold); margin-right: 8px;">3.</span> Rigorous QA & Secondary Review</h4>
+                        <p>An independent senior reviewer conducts a rigorous line-by-line cross-reference against the original source document. We guarantee <strong>zero omissions</strong> and absolute contextual accuracy.</p>
                     </div>
                 </div>
                 
                 <div class="workflow-step animate-on-scroll">
                     <div class="workflow-number">4</div>
                     <div class="workflow-content">
-                        <h4>Official Certification & Delivery</h4>
-                        <p>Your finalized translation receives an official corporate seal and a notarized affidavit of accuracy, affirming its legal validity. We deliver digital copies instantly through our secure portal and dispatch physical certified copies worldwide via expedited courier.</p>
+                        <h4><span style="color: var(--global-gold); margin-right: 8px;">4.</span> Official Certification & Delivery</h4>
+                        <p>Your finalized translation receives an <strong>official corporate seal</strong> and a notarized affidavit of accuracy. Delivered digitally instantly, and physical copies dispatched worldwide.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Interactive Split-Screen Document Slider (Option A) -->
+    <section class="doc-slider-section">
+        <div class="container">
+            <div class="section-header text-center animate-on-scroll" style="margin-bottom: 3rem;">
+                <h2>Flawless Precision. Verified.</h2>
+                <p style="max-width: 650px; margin: 0 auto;">Drag the slider to see how we transform a raw, unformatted foreign document into a perfectly certified, USCIS-ready English translation.</p>
+            </div>
+
+            <div class="doc-slider-container animate-on-scroll" id="doc-slider">
+                <!-- Translated Document (Background) -->
+                <img src="images/doc_after_certified.png" alt="Certified English Translation" class="doc-slider-img doc-slider-after">
+                <div class="doc-slider-label label-after">Certified Translation</div>
+                
+                <!-- Original Document (Foreground clipping) -->
+                <img src="images/doc_before_original.png" alt="Original Foreign Document" class="doc-slider-img doc-slider-before" id="slider-before-img">
+                <div class="doc-slider-label label-before">Original Document</div>
+
+                <!-- Slider Controls -->
+                <div class="doc-slider-line" id="slider-line"></div>
+                <div class="doc-slider-handle" id="slider-handle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l-6-6 6-6M15 18l6-6-6-6"/></svg>
+                </div>
+                
+                <!-- Invisible Input Range -->
+                <input type="range" min="0" max="100" value="50" class="doc-slider-input" id="slider-input">
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sliderInput = document.getElementById('slider-input');
+            const sliderLine = document.getElementById('slider-line');
+            const sliderHandle = document.getElementById('slider-handle');
+            const beforeImg = document.getElementById('slider-before-img');
+            
+            if (sliderInput) {
+                sliderInput.addEventListener('input', (e) => {
+                    const val = e.target.value;
+                    sliderLine.style.left = `${val}%`;
+                    sliderHandle.style.left = `${val}%`;
+                    beforeImg.style.clipPath = `polygon(0 0, ${val}% 0, ${val}% 100%, 0 100%)`;
+                });
+            }
+        });
+    </script>
 
     <!-- Unmatched Scale & Security (Nexus Section) -->
     <section class="nexus-section">
@@ -1335,6 +1500,47 @@
     </footer>
 
     <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const words = ["Worldwide", "Spanish", "German", "French", "Mandarin", "Japanese"];
+            let i = 0;
+            const typingSpan = document.querySelector('.typing-text');
+            if(!typingSpan) return;
+
+            function typingEffect() {
+                let word = words[i].split('');
+                var loopTyping = function() {
+                    if (word.length > 0) {
+                        typingSpan.innerHTML += word.shift();
+                    } else {
+                        setTimeout(deletingEffect, 1200);
+                        return false;
+                    }
+                    setTimeout(loopTyping, 120);
+                };
+                loopTyping();
+            }
+
+            function deletingEffect() {
+                let word = typingSpan.innerHTML.split('');
+                var loopDeleting = function() {
+                    if (word.length > 0) {
+                        word.pop();
+                        typingSpan.innerHTML = word.join('');
+                    } else {
+                        i = (i + 1) % words.length;
+                        setTimeout(typingEffect, 500);
+                        return false;
+                    }
+                    setTimeout(loopDeleting, 60);
+                };
+                loopDeleting();
+            }
+
+            // Start typing after initial fade up animation completes
+            setTimeout(typingEffect, 1000);
+        });
+    </script>
 </body>
 </html>
 

@@ -99,15 +99,15 @@ body {
 /* Typography System */
 h1, h2, h3, h4, h5, h6 {
     color: var(--text-primary);
-    line-height: 1.1;
+    line-height: 1.2;
     margin-bottom: 1.5rem;
     font-weight: 500;
 }
 
 h1 {
-    font-size: clamp(3rem, 5vw, 4.5rem);
-    font-weight: 580;
-    letter-spacing: -0.03em;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
     background: linear-gradient(135deg, var(--text-primary) 0%, var(--global-gold) 100%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -122,31 +122,35 @@ h1 {
 }
 
 h2 {
-    font-size: 3.2rem;
-    font-weight: 540;
-    letter-spacing: -0.02em;
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
 }
 
 h3 {
-    font-size: clamp(1.8rem, 2.5vw, 2.5rem);
-    font-weight: 520;
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-weight: 500;
     letter-spacing: -0.01em;
 }
 
 h4, h5, h6 {
-    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-size: clamp(1.2rem, 1.5vw, 1.5rem);
     font-weight: 500;
 }
 
 p {
-    font-size: clamp(1rem, 1.2vw, 1.2rem);
-    font-weight: 400;
+    font-size: clamp(0.95rem, 1vw, 1.05rem);
+    font-weight: 450;
     color: var(--text-secondary);
     margin-bottom: 1.5rem;
 }
 
+strong, b {
+    font-weight: 550;
+}
+
 .subheading {
-    font-size: clamp(1.2rem, 1.5vw, 1.6rem);
+    font-size: clamp(1.1rem, 1.2vw, 1.25rem);
     font-weight: 450;
     color: var(--text-secondary);
     line-height: 1.5;
@@ -178,15 +182,15 @@ img {
 }
 
 .section {
-    padding: 8rem 0;
+    padding: 10rem 0;
     position: relative;
 }
 
 .section-bg-secondary {
     background-color: var(--secondary-bg);
     border-radius: var(--radius-xl);
-    margin: 2rem;
-    padding: 8rem 2rem;
+    margin: 4rem 2rem;
+    padding: 10rem 2rem;
 }
 
 header.section-bg-secondary {
