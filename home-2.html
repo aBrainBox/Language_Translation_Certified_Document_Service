@@ -78,16 +78,16 @@
             gap: 1.2rem;
             padding: 1.2rem;
             border-radius: var(--radius-lg);
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid transparent;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
             transition: all 0.3s ease;
         }
         
         .academic-list-item:hover {
-            background: var(--bg-secondary);
-            border-color: rgba(199, 154, 59, 0.2);
+            background: var(--secondary-bg);
+            border-color: rgba(199, 154, 59, 0.4);
             transform: translateX(10px);
-            box-shadow: var(--shadow-sm);
+            box-shadow: var(--shadow-md);
         }
 
         .academic-item-img {
@@ -240,7 +240,7 @@
             }
             .doc-path { 
                 display: flex !important; 
-                margin: 1rem auto 3rem auto !important;
+                margin: 2.5rem auto 3rem auto !important;
                 max-width: 260px !important;
             }
             .hero {
@@ -400,7 +400,7 @@
         /* Global Language Nexus Dashboard */
         .nexus-dashboard {
             padding: 6rem 0;
-            background: #0B0E14;
+            background: var(--primary-bg);
             position: relative;
             overflow: hidden;
             border-top: 1px solid var(--glass-border);
@@ -411,8 +411,8 @@
             inset: 0;
             background-size: 50px 50px;
             background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+                linear-gradient(to right, var(--border-color) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
             z-index: 0;
             animation: gridMove 20s linear infinite;
         }
@@ -424,7 +424,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at center, transparent 0%, #0B0E14 80%);
+            background: radial-gradient(circle at center, transparent 0%, var(--primary-bg) 80%);
             z-index: 1;
             pointer-events: none;
         }
@@ -439,7 +439,7 @@
             margin-top: 4rem;
         }
         .nexus-stat-box {
-            background: rgba(18, 23, 34, 0.6);
+            background: var(--card-bg);
             backdrop-filter: blur(10px);
             border: 1px solid var(--glass-border);
             border-radius: var(--radius-lg);
@@ -811,10 +811,10 @@
             </div>
             <div class="testimonial-grid-wrapper animate-on-scroll" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem;">
                 <!-- Testimonial 1 -->
-                <div class="testimonial-card" style="background: var(--bg-primary); padding: 2.5rem; border-radius: var(--radius-lg); border: 1px solid var(--glass-border); position: relative;">
+                <div class="testimonial-card" style="background: var(--bg-primary); padding: 2.5rem; border-radius: var(--radius-lg); border: 1px solid rgba(199, 154, 59, 0.3); position: relative;">
                     <div class="testimonial-stars" style="color: var(--global-gold); font-size: 1.5rem; margin-bottom: 1rem; text-align: left;">★★★★★</div>
                     <p style="font-style: italic; color: var(--text-primary); margin-bottom: 2rem; line-height: 1.6;">"Their turnaround time is unmatched. We needed a 400-page corporate litigation document translated overnight for a federal hearing. Flawless execution."</p>
-                    <div class="testimonial-author" style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                    <div class="testimonial-author" style="display: flex; align-items: center; justify-content: flex-start; gap: 1rem; margin-top: 1rem;">
                         <div style="width: 50px; height: 50px; min-width: 50px; flex-shrink: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; background: #C79A3B;">
                             <img src="https://ui-avatars.com/api/?name=Jonathan+R&background=C79A3B&color=fff&size=100&bold=true" alt="Jonathan R." style="position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; max-width: none !important; border-radius: 0 !important; margin: 0 !important; padding: 0 !important;">
                         </div>
@@ -825,10 +825,10 @@
                     </div>
                 </div>
                 <!-- Testimonial 2 -->
-                <div class="testimonial-card" style="background: var(--bg-primary); padding: 2.5rem; border-radius: var(--radius-lg); border: 1px solid var(--glass-border); position: relative;">
+                <div class="testimonial-card" style="background: var(--bg-primary); padding: 2.5rem; border-radius: var(--radius-lg); border: 1px solid rgba(199, 154, 59, 0.3); position: relative;">
                     <div class="testimonial-stars" style="color: var(--global-gold); font-size: 1.5rem; margin-bottom: 1rem; text-align: left;">★★★★★</div>
                     <p style="font-style: italic; color: var(--text-primary); margin-bottom: 2rem; line-height: 1.6;">"USCIS approved my visa application immediately. The translation was perfectly formatted to match my original birth certificate and police records."</p>
-                    <div class="testimonial-author" style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                    <div class="testimonial-author" style="display: flex; align-items: center; justify-content: flex-start; gap: 1rem; margin-top: 1rem;">
                         <div style="width: 50px; height: 50px; min-width: 50px; flex-shrink: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; background: #C79A3B;">
                             <img src="https://ui-avatars.com/api/?name=Elena+M&background=C79A3B&color=fff&size=100&bold=true" alt="Elena M." style="position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; max-width: none !important; border-radius: 0 !important; margin: 0 !important; padding: 0 !important;">
                         </div>
@@ -839,10 +839,10 @@
                     </div>
                 </div>
                 <!-- Testimonial 3 -->
-                <div class="testimonial-card" style="background: var(--bg-primary); padding: 2.5rem; border-radius: var(--radius-lg); border: 1px solid var(--glass-border); position: relative;">
+                <div class="testimonial-card" style="background: var(--bg-primary); padding: 2.5rem; border-radius: var(--radius-lg); border: 1px solid rgba(199, 154, 59, 0.3); position: relative;">
                     <div class="testimonial-stars" style="color: var(--global-gold); font-size: 1.5rem; margin-bottom: 1rem; text-align: left;">★★★★★</div>
                     <p style="font-style: italic; color: var(--text-primary); margin-bottom: 2rem; line-height: 1.6;">"Global Lingua successfully translated and evaluated my foreign medical degree. It was accepted without a single question by the state medical board."</p>
-                    <div class="testimonial-author" style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                    <div class="testimonial-author" style="display: flex; align-items: center; justify-content: flex-start; gap: 1rem; margin-top: 1rem;">
                         <div style="width: 50px; height: 50px; min-width: 50px; flex-shrink: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; background: #C79A3B;">
                             <img src="https://ui-avatars.com/api/?name=Dr+Ahmed+K&background=C79A3B&color=fff&size=100&bold=true" alt="Dr. Ahmed K." style="position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; max-width: none !important; border-radius: 0 !important; margin: 0 !important; padding: 0 !important;">
                         </div>
